@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#164e48">
+<title>花满渡口 · 六日花铺</title><link rel="stylesheet" href="pier.css">
+<script>document.ccConfig={tag:'pier',renderMode:1,showFPS:false,frameRate:40,COCOS2D_DEBUG:0}</script>
+<script src="../input/ledger.js"></script><script src="../input/shore.js"></script><script src="trade.js"></script>
+</head><body>
+<header><div class="mast">
+<div class="brand"><svg viewBox="0 0 60 60" width="54" height="54" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#174c43"/><path fill="#f8b14d" d="M30 35Q4 22 27 23Q30 3 34 23Q58 22 30 35"/><path stroke="#fff5d9" fill="none" stroke-width="3" stroke-linecap="round" d="M13 40q4-5 10 0t11 0 12 0M16 31q12 13 29 0M30 22v12"/></svg><h1>花满渡口<small>PETAL QUAY</small></h1></div>
+<div id="saved" role="status"></div><button id="book">账本</button><button id="guide">玩法</button><button id="reset" title="重新开店">重开</button>
+</div></header>
+<main>
+ <section class="quay">
+ <div class="heading"><div><div class="kicker" id="day"></div><h2 id="dayName"></h2></div><div class="purse" aria-live="polite"><span>花币 <b id="balance"></b></span><span>船印 <b id="seal"></b></span></div></div>
+ <div class="theater"><canvas id="pier" width="1100" height="570" aria-label="猫店长守在渡口花摊。两只桶显示扎花后剩余枝数。柜台与顾客会响应配花决定。"></canvas></div>
+ <div class="strip"><div id="commission"></div><button id="outlook">明日行情</button></div>
+ <div id="calendar" aria-label="营业进度"></div>
+ <div class="record">
+  <div class="sub"><b>今日试算</b><span id="margin"></span></div>
+  <div id="math"></div>
+  <div id="storage"></div>
+ </div>
+ </section>
+ <section class="desk">
+ <div class="row"><h3><em>01</em>花市采购</h3><small id="cap"></small></div>
+ <div id="bins"></div>
+ <button id="rail"><span></span><b></b></button>
+ <div class="row"><h3><em>02</em>定价与扎花</h3><small id="quota"></small></div>
+ <div role="group" aria-label="定价" id="prices"><button data-price="0">惠邻 <small>−2</small></button><button data-price="1">平价</button><button data-price="2">精品 <small>+2</small></button></div>
+ <div id="bunches"></div>
+ <div id="tip" role="status" aria-live="polite"></div>
+ <div class="actions"><button id="undo">撤销</button><button id="clear">清空</button><button id="closeDay">收摊结账</button></div>
+ </section>
+ <footer><span>花船约定</span> 第六天收摊时，留下 <b>143 枚花币</b> 和至少 <b>4 枚船印</b>。<span id="dry"></span></footer>
+</main>
+<dialog id="paper" aria-labelledby="head"><button id="dismiss" aria-label="返回花铺">×</button><div id="folio">PETAL QUAY &nbsp; / &nbsp; 渡口商会</div><h2 id="head"></h2>
+<div id="inside"></div><div class="actions"><button id="cancel">返回</button><button id="accept"></button></div></dialog>
+<script src="vendor/cocos.js"></script><script src="quay.js"></script>
+</body></html>
