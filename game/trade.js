@@ -51,6 +51,24 @@
   else return {ok:false,why:'操作无效。'}
   return tally(s,q)
  }
+ // A single undoable amendment, quoted before it is applied. Use the same
+ // tally, stock, tier and cash constraints as the individual counter controls.
+ function order(s,p){
+   const current=tally(s,p)
+   if(!current.ok)return current
+   const d=B.days[s.day-1],q=copy(p),quantity=Math.max(0,2-q.wrap[d.key])
+   const extra=pair(i=>Math.max(0,quantity*B.products[d.key].use[i]-current.available[i]+current.need[i]))
+   const cost=sum(pair(i=>d.cost[i]*extra[i]))
+   const stop=why=>({ok:false,why,quantity,extra,cost})
+   if(current.demand[d.key]<2)return stop('订单款需求少于 2 束，请调低售价。')
+   if(sum(q.wrap)+quantity>current.limit)return stop('花架位置不足，请少扎其他款或增设花架。')
+   if(sum(current.available)+sum(extra)>12)return stop('花桶合装 12 枝，请腾出位置再备花。')
+   if(cost+current.gear+current.market>s.cash)return stop('现钱还差 '+(cost+current.gear+current.market-s.cash)+' 枚，请调整采购。')
+   for(const i of [0,1])q.buy[i]+=extra[i]
+   q.wrap[d.key]+=quantity
+   const result=tally(s,q)
+   return result.ok?{ok:true,plan:result.plan,quantity,extra,cost}:stop(result.why)
+ }
  function play(history){
   if(!Array.isArray(history)||history.length>6)throw Error('账本长度异常')
   let s=initial()
@@ -63,13 +81,14 @@
   return {s,rows}
  }
  function resume(raw){
+  if(typeof raw!=='string'||raw.length>8192)throw Error('记录长度异常')
   const b=JSON.parse(raw)
-  if(!b||b.edition!==1||!Array.isArray(b.history)||!shape(b.plan))throw Error('版本或计划错误')
+  if(!b||Object.keys(b).length!==3||b.edition!==1||!Array.isArray(b.history)||!shape(b.plan))throw Error('版本或计划错误')
   const t=play(b.history)
   if(t.s.end==='open'){if(!tally(t.s,b.plan).ok)throw Error('计划错误')}
   else if(sum(b.plan.buy)+sum(b.plan.wrap)||b.plan.rail||b.plan.tier!==1)throw Error('终局异常')
   return {...t,history:t.rows.map(r=>r.plan),plan:copy(b.plan)}
  }
  function save(history,plan){return JSON.stringify({edition:1,history,plan})}
- return {initial,blank,copy,tally,amend,play,resume,save}
+ return {initial,blank,copy,tally,amend,order,play,resume,save}
 })

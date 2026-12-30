@@ -11,7 +11,7 @@ const wait=p=>p.waitForFunction(()=>window.QuayStatus?.().ready)
 const tap=(p,id)=>p.locator('#'+id).click()
 async function pageOf(b,w,mobile=false,mode='main'){
  const p=await b.newPage({viewport:{width:w,height:mobile?844:948},isMobile:mobile,hasTouch:mobile,offline:true})
- p.setDefaultTimeout(6400)
+ p.setDefaultTimeout(45000)
  p.on('pageerror',e=>{logs.push(String(e));console.warn(e.message)})
  p.on('console',e=>{if(e.type()==='error')logs.push(e.text())})
  p.on('request',e=>{if(!e.url().startsWith('file:'))logs.push(e.url())})

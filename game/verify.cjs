@@ -10,6 +10,7 @@ A.deepEqual(end.rows.map(r=>r.next.cash),[55,78,108,134,167,199])
 A.deepEqual(end.rows[2].carry,[2,0])
 A.deepEqual(end.rows[3].oldUsed,[2,0])
 A.deepEqual(T.resume(T.save(trace,T.blank())).s,end.s)
+let special=0,orderOK=0,unchanged=0,rejected=0
 let checked=0,passed=0,branched=0
 // Independent stock ledger. Treat the oldest flowers as a physical queue of tokens.
 const oracle=(s,p)=>{
@@ -43,6 +44,25 @@ for(let j=0;j<6;j++){
   A.equal(r.ok,!!o)
   if(!o)continue
   passed++
+  // Check every reachable order against a hand-computed minimum purchase.
+  const oldPlan=JSON.stringify(p),order=T.order(s,p),d=B.days[j],key=d.key
+  const goods=p.wrap.slice();goods[key]=Math.max(goods[key],2)
+  const minimum=[goods[0]*2+goods[1],goods[1]+2*goods[2]]
+  const purchases=minimum.map((v,n)=>Math.max(p.buy[n],v-s.stock[n]))
+  const manual={buy:purchases,wrap:goods,rail,tier}
+  const expected=oracle(s,manual)
+  A.equal(order.ok,!!expected);A.equal(JSON.stringify(p),oldPlan)
+  special++
+  if(expected){
+    A.deepEqual(order.plan,manual)
+    A.equal(order.quantity,goods[key]-p.wrap[key])
+    A.deepEqual(order.extra,purchases.map((v,i)=>v-p.buy[i]))
+    A.equal(order.cost,order.extra[0]*d.cost[0]+order.extra[1]*d.cost[1])
+    A.equal(T.tally(s,order.plan).stamp,1)
+    A.deepEqual(T.order(s,order.plan).plan,manual)
+    if(!order.quantity)unchanged++
+    else orderOK++
+  }else{rejected++;A.ok(order.why);A.equal(order.plan,undefined)}
   for(const t of ['cash','seals','end'])A.equal(r.next[t],o[t])
   A.deepEqual(r.next.stock,o.stock);A.deepEqual(r.lost,o.lost)
   for(let n=0;n<2;n++)A.equal(r.need[n]+r.carry[n]+r.lost[n],s.stock[n]+p.buy[n])
@@ -55,6 +75,9 @@ for(let j=0;j<6;j++){
  A.equal(JSON.stringify(s),old)
 }
 A.equal(checked,183456)
+A.equal(special,passed);A.equal(orderOK+unchanged+rejected,special)
+A.ok(orderOK&&unchanged&&rejected)
+console.log('ORDER PASS',JSON.stringify({special,orderOK,unchanged,rejected}))
 const blank=T.blank()
 const idle=T.play(Array.from({length:6},()=>blank));A.equal(idle.s.end,'closed')
 A.throws(()=>T.play(Array.from({length:7},()=>blank)))
@@ -78,4 +101,23 @@ A.equal(T.tally({...L,day:1,cash:5},blank).next.end,'open')
 A.equal(T.tally({...L,day:1,cash:4},blank).next.end,'closed')
 A.equal(T.tally(end.s,blank).ok,false)
 A.equal(T.amend(T.initial(),blank,'buy',0,-1).ok,false)
+const sound=require('./foley.js')
+let probes=0,peak=0
+for(const [tag,duration] of Object.entries(sound.keys)){
+ for(let j=0;j<(duration>1?2:4);j++){
+   const arr=sound.sound(tag,duration>1?j:0,duration>1?0:j)
+   A.equal(arr.length,Math.round(duration*sound.rate))
+   let sum=0
+   for(const v of arr){
+      A.ok(Number.isFinite(v)&&Math.abs(v)<.85)
+      sum+=v*v;peak=Math.max(peak,Math.abs(v))
+   }
+   A.ok(sum/arr.length>1e-6&&sum/arr.length<.008)
+   A.ok(Math.abs(arr[0]-arr[arr.length-1])<.1)
+   probes++
+ }
+}
+console.log('FOLEY PASS',{probes,peak})
+console.log('LEDGER PASS',require('./bookcheck.cjs').check())
+console.log('TRANSFER PASS',require('./transfer.cjs')())
 console.log('RESULT PASS | Petal Quay',JSON.stringify({checked,passed,branched,invalid:invalid.length+2,final:end.s.cash,seals:end.s.seals}))

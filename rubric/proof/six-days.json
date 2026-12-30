@@ -1,0 +1,573 @@
+{
+  "format": "PETAL-BOOK-1",
+  "save": {
+    "edition": 1,
+    "history": [
+      {
+        "buy": [
+          6,
+          2
+        ],
+        "wrap": [
+          2,
+          2,
+          0
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      {
+        "buy": [
+          2,
+          8
+        ],
+        "wrap": [
+          0,
+          2,
+          3
+        ],
+        "tier": 1,
+        "rail": true
+      },
+      {
+        "buy": [
+          10,
+          2
+        ],
+        "wrap": [
+          3,
+          2,
+          0
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      {
+        "buy": [
+          2,
+          4
+        ],
+        "wrap": [
+          1,
+          2,
+          1
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      {
+        "buy": [
+          3,
+          7
+        ],
+        "wrap": [
+          1,
+          1,
+          3
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      {
+        "buy": [
+          4,
+          4
+        ],
+        "wrap": [
+          1,
+          2,
+          1
+        ],
+        "tier": 2,
+        "rail": false
+      }
+    ],
+    "plan": {
+      "buy": [
+        0,
+        0
+      ],
+      "wrap": [
+        0,
+        0,
+        0
+      ],
+      "tier": 1,
+      "rail": false
+    }
+  },
+  "closed": {
+    "days": 6,
+    "opening": 26,
+    "gross": 335,
+    "purchase": 142,
+    "rail": 14,
+    "rent": 30,
+    "bonus": 24,
+    "profit": 173,
+    "closing": 199,
+    "seals": 6,
+    "waste": 0,
+    "sold": 27,
+    "end": "won"
+  },
+  "rows": [
+    {
+      "ok": true,
+      "day": 1,
+      "opening": 26,
+      "old": [
+        0,
+        0
+      ],
+      "available": [
+        6,
+        2
+      ],
+      "need": [
+        6,
+        2
+      ],
+      "oldUsed": [
+        0,
+        0
+      ],
+      "fresh": [
+        0,
+        0
+      ],
+      "carry": [
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0
+      ],
+      "stamp": 1,
+      "demand": [
+        2,
+        2,
+        1
+      ],
+      "unit": [
+        11,
+        13,
+        12
+      ],
+      "limit": 4,
+      "market": 18,
+      "gear": 0,
+      "gross": 48,
+      "tip": 4,
+      "rent": 5,
+      "profit": 29,
+      "plan": {
+        "buy": [
+          6,
+          2
+        ],
+        "wrap": [
+          2,
+          2,
+          0
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      "next": {
+        "day": 2,
+        "cash": 55,
+        "seals": 1,
+        "stock": [
+          0,
+          0
+        ],
+        "rail": false,
+        "waste": 0,
+        "end": "open"
+      }
+    },
+    {
+      "ok": true,
+      "day": 2,
+      "opening": 55,
+      "old": [
+        0,
+        0
+      ],
+      "available": [
+        2,
+        8
+      ],
+      "need": [
+        2,
+        8
+      ],
+      "oldUsed": [
+        0,
+        0
+      ],
+      "fresh": [
+        0,
+        0
+      ],
+      "carry": [
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0
+      ],
+      "stamp": 1,
+      "demand": [
+        1,
+        2,
+        3
+      ],
+      "unit": [
+        11,
+        13,
+        12
+      ],
+      "limit": 5,
+      "market": 24,
+      "gear": 14,
+      "gross": 62,
+      "tip": 4,
+      "rent": 5,
+      "profit": 23,
+      "plan": {
+        "buy": [
+          2,
+          8
+        ],
+        "wrap": [
+          0,
+          2,
+          3
+        ],
+        "tier": 1,
+        "rail": true
+      },
+      "next": {
+        "day": 3,
+        "cash": 78,
+        "seals": 2,
+        "stock": [
+          0,
+          0
+        ],
+        "rail": true,
+        "waste": 0,
+        "end": "open"
+      }
+    },
+    {
+      "ok": true,
+      "day": 3,
+      "opening": 78,
+      "old": [
+        0,
+        0
+      ],
+      "available": [
+        10,
+        2
+      ],
+      "need": [
+        8,
+        2
+      ],
+      "oldUsed": [
+        0,
+        0
+      ],
+      "fresh": [
+        2,
+        0
+      ],
+      "carry": [
+        2,
+        0
+      ],
+      "lost": [
+        0,
+        0
+      ],
+      "stamp": 1,
+      "demand": [
+        3,
+        2,
+        1
+      ],
+      "unit": [
+        11,
+        13,
+        12
+      ],
+      "limit": 5,
+      "market": 28,
+      "gear": 0,
+      "gross": 59,
+      "tip": 4,
+      "rent": 5,
+      "profit": 30,
+      "plan": {
+        "buy": [
+          10,
+          2
+        ],
+        "wrap": [
+          3,
+          2,
+          0
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      "next": {
+        "day": 4,
+        "cash": 108,
+        "seals": 3,
+        "stock": [
+          2,
+          0
+        ],
+        "rail": true,
+        "waste": 0,
+        "end": "open"
+      }
+    },
+    {
+      "ok": true,
+      "day": 4,
+      "opening": 108,
+      "old": [
+        2,
+        0
+      ],
+      "available": [
+        4,
+        4
+      ],
+      "need": [
+        4,
+        4
+      ],
+      "oldUsed": [
+        2,
+        0
+      ],
+      "fresh": [
+        0,
+        0
+      ],
+      "carry": [
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0
+      ],
+      "stamp": 1,
+      "demand": [
+        1,
+        2,
+        1
+      ],
+      "unit": [
+        11,
+        13,
+        12
+      ],
+      "limit": 5,
+      "market": 22,
+      "gear": 0,
+      "gross": 49,
+      "tip": 4,
+      "rent": 5,
+      "profit": 26,
+      "plan": {
+        "buy": [
+          2,
+          4
+        ],
+        "wrap": [
+          1,
+          2,
+          1
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      "next": {
+        "day": 5,
+        "cash": 134,
+        "seals": 4,
+        "stock": [
+          0,
+          0
+        ],
+        "rail": true,
+        "waste": 0,
+        "end": "open"
+      }
+    },
+    {
+      "ok": true,
+      "day": 5,
+      "opening": 134,
+      "old": [
+        0,
+        0
+      ],
+      "available": [
+        3,
+        7
+      ],
+      "need": [
+        3,
+        7
+      ],
+      "oldUsed": [
+        0,
+        0
+      ],
+      "fresh": [
+        0,
+        0
+      ],
+      "carry": [
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0
+      ],
+      "stamp": 1,
+      "demand": [
+        2,
+        1,
+        3
+      ],
+      "unit": [
+        11,
+        13,
+        12
+      ],
+      "limit": 5,
+      "market": 26,
+      "gear": 0,
+      "gross": 60,
+      "tip": 4,
+      "rent": 5,
+      "profit": 33,
+      "plan": {
+        "buy": [
+          3,
+          7
+        ],
+        "wrap": [
+          1,
+          1,
+          3
+        ],
+        "tier": 1,
+        "rail": false
+      },
+      "next": {
+        "day": 6,
+        "cash": 167,
+        "seals": 5,
+        "stock": [
+          0,
+          0
+        ],
+        "rail": true,
+        "waste": 0,
+        "end": "open"
+      }
+    },
+    {
+      "ok": true,
+      "day": 6,
+      "opening": 167,
+      "old": [
+        0,
+        0
+      ],
+      "available": [
+        4,
+        4
+      ],
+      "need": [
+        4,
+        4
+      ],
+      "oldUsed": [
+        0,
+        0
+      ],
+      "fresh": [
+        0,
+        0
+      ],
+      "carry": [
+        0,
+        0
+      ],
+      "lost": [
+        0,
+        0
+      ],
+      "stamp": 1,
+      "demand": [
+        1,
+        2,
+        1
+      ],
+      "unit": [
+        13,
+        15,
+        14
+      ],
+      "limit": 5,
+      "market": 24,
+      "gear": 0,
+      "gross": 57,
+      "tip": 4,
+      "rent": 5,
+      "profit": 32,
+      "plan": {
+        "buy": [
+          4,
+          4
+        ],
+        "wrap": [
+          1,
+          2,
+          1
+        ],
+        "tier": 2,
+        "rail": false
+      },
+      "next": {
+        "day": 6,
+        "cash": 199,
+        "seals": 6,
+        "stock": [
+          0,
+          0
+        ],
+        "rail": true,
+        "waste": 0,
+        "end": "won"
+      }
+    }
+  ],
+  "estimate": null
+}
